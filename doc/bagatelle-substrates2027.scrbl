@@ -193,7 +193,7 @@ no fragility, no treacherous interface and no technical debt, and
 waste no human time, no AI tokens and no scarce resources
 on parts of a program they never have to write.
 
-@section{The Power of Reflection}
+@section[#:tag "PoR"]{The Power of Reflection}
 
 This kind of story seems fantastic given the operating systems of 1956 to 2026.
 Each feat described has been achieved before, through heroic engineering.
@@ -232,9 +232,11 @@ growing concerns in an age of code abundance.}
 survive more changes and serve in more contexts.
 It also makes it cheaper for programmers to change their minds, even after deployment,
 and explore, adapt, upgrade and evolve their software.}
-@item{AIs can thus do more, faster, cheaper, with fewer tokens—and
+@item{AIs can thus do more, faster, cheaper, safer, with fewer tokens—and
 produce artifacts beyond what is possible without reflection, pushing the frontier.
-Economic competition will thus make it unavoidable.}]
+Economic competition will then make it unavoidable.
+Therefore, in an age of code abundance, radical simplicity and auditable security
+stop being virtues and become requirements.}]
 
 Conversely, I expect advances in AI to help overcome the obstacles I faced in the 1990s:
 
@@ -297,7 +299,7 @@ More generally, an @emph{ante-computation} constructs the program, the state, or
 from which a @emph{post-computation} proceeds.
 That state may be the initial state of a brand-new computation
 or the state at which an old computation resumes under a new implementation.
-In diagrams, I put the ante-computation on the left and the post-computation on the right.
+In diagrams, I would put the ante-computation on the left and the post-computation on the right.
 
 In the simulation story above, the laptop’s compiler is an ante-program for the
 AArch64 binary that will implement the simulation on the laptop.
@@ -341,7 +343,7 @@ of some more abstract “base computations” (and their “base objects”).
 When one computation implements another, I call
 the one doing the implementing the @emph{hypo-computation}, and
 the one being implemented the @emph{hyper-computation}.
-In diagrams, I put the more abstract hyper-states above and the hypo-states below
+In diagrams, I do put the more abstract hyper-states above and the hypo-states below
 @~cite{Rideau2018Climbing}.
 
 In the story above, the x86-64 computation on your desktop and
@@ -386,7 +388,7 @@ control the behavior of other “base computations”,
 intercept or enact their side effects, etc.
 I instead call @emph{back-computations} the entities doing the controlling and interception,
 and @emph{front-computations} those being controlled.
-In 3D diagrams, I put the controlled front-computations in the foreground,
+In 3D diagrams, I would put the controlled front-computations in the foreground,
 the controlling back-computations in the background.
 
 Back-computations are the oft-neglected kind of “meta” that, when done properly,
@@ -642,6 +644,55 @@ their correctness burden is too high for human programmers;
 in a reflective system, they become routine,
 with their correctness constraints mechanically checked.
 
+@subsection{When Raw Performance or Legacy Compatibility Matters}
+
+Implementers of dynamic languages and virtual machines
+(Smalltalk, Lisp, Self, the JVM, JavaScript, Python, etc.)
+have developed techniques for optimizing code at runtime while preserving
+observability at some higher level of abstraction @~cite{Hoelzle1992 Flueckiger2018}.
+They retain metadata with which to deoptimize the code when needed.
+These techniques apply directly to reflective systems.
+
+Legacy software, particularly the large body of code written in C and C++,
+poses a challenge.
+Compilers routinely optimize under the assumption that execution never encounters
+undefined behavior such as invalid memory accesses, signed integer overflows or data races.
+Code that violates those assumptions can behave in surprising and dangerous ways.
+Even for a well-defined program, an optimizer may discard information needed
+to reconstruct a source-level state.
+Retaining that information may cost performance
+or require changes to the compiler or the program.
+These optimizations may be necessary to achieve the performance expected from such code.
+But they can prevent the observability of unmodified legacy code.
+
+Users who care about raw performance or compatibility with unmodified legacy code
+may explicitly forgo observability at some layers.
+They can run code in a virtual machine or emulator and
+observe it at the level of a virtual CPU.
+Virtualization and emulation have the same costs as in legacy systems:
+a small performance penalty for virtualization,
+a larger one for emulation, and a larger trusted code base
+that includes the machinery used for isolation.
+Reflective systems improve upon legacy systems
+by offering the benefits of observability
+at the layers above or below those that use legacy code.
+With observability above the legacy code, users can only resume or kill a stopped computation
+(and possibly restart it from scratch),
+yet they can still choose at what granularity they isolate and run such computations.
+With observability below the legacy code, users can enjoy page-level process persistence,
+migration across machines (with emulation where needed),
+console virtualization and I/O interception.
+
+Then again, users may someday enlist AI to modify legacy programs
+and compilers to recover higher-level observability
+while keeping the code equally efficient.
+Or they could ask AI to reverse-engineer a mapping from binary states
+back to higher-level states. But that’s precisely the kind of heroic effort
+a better architecture dispenses with. And it can only work if
+enough information survives to reconstruct the state you care about.
+
+@section{Security via Reflection}
+
 @subsection{Security at the Level That Matters}
 
 A reflective system can provide the access controls of Unix and Windows,
@@ -763,52 +814,7 @@ it can provide the same service with the same logical isolation
 yet it can optimize away the cost of crossing server boundaries,
 and seamlessly move the service beyond what any given server allows.
 
-@subsection{When Raw Performance or Legacy Compatibility Matters}
-
-Implementers of dynamic languages and virtual machines
-(Smalltalk, Lisp, Self, the JVM, JavaScript, Python, etc.)
-have developed techniques for optimizing code at runtime while preserving
-observability at some higher level of abstraction @~cite{Hoelzle1992 Flueckiger2018}.
-They retain metadata with which to deoptimize the code when needed.
-These techniques apply directly to reflective systems.
-
-Legacy software, particularly the large body of code written in C and C++,
-poses a challenge.
-Compilers routinely optimize under the assumption that execution never encounters
-undefined behavior such as invalid memory accesses, signed integer overflows or data races.
-Code that violates those assumptions can behave in surprising and dangerous ways.
-Even for a well-defined program, an optimizer may discard information needed
-to reconstruct a source-level state.
-Retaining that information may cost performance
-or require changes to the compiler or the program.
-These optimizations may be necessary to achieve the performance expected from such code.
-But they can prevent the observability of unmodified legacy code.
-
-Users who care about raw performance or compatibility with unmodified legacy code
-may explicitly forgo observability at some layers.
-They can run code in a virtual machine or emulator and
-observe it at the level of a virtual CPU.
-Virtualization and emulation have the same costs as in legacy systems:
-a small performance penalty for virtualization,
-a larger one for emulation, and a larger trusted code base
-that includes the machinery used for isolation.
-Reflective systems improve upon legacy systems
-by offering the benefits of observability
-at the layers above or below those that use legacy code.
-With observability above the legacy code, users can only resume or kill a stopped computation
-(and possibly restart it from scratch),
-yet they can still choose at what granularity they isolate and run such computations.
-With observability below the legacy code, users can enjoy page-level process persistence,
-migration across machines (with emulation where needed),
-console virtualization and I/O interception.
-
-Then again, users may someday enlist AI to modify legacy programs
-and compilers to recover higher-level observability
-while keeping the code equally efficient.
-Or they could ask AI to reverse-engineer a mapping from binary states
-back to higher-level states. But that’s precisely the kind of heroic effort
-a better architecture dispenses with. And it can only work if
-enough information survives to reconstruct the state you care about.
+@section{Formal Foundations}
 
 @subsection{Observations Up To Equivalence}
 
@@ -838,6 +844,8 @@ that is then cast back in stone at a new lower layer.
 This is good reason to closely guard the capability to act at higher layers
 and to change the boundaries of computations.
 
+@subsection{Programming Language Support}
+
 Most programming languages let you specify a program and its initial state,
 but offer little support for transforming its running state when the code changes,
 and face the familiar problems of @emph{schema upgrade}
@@ -845,6 +853,7 @@ and @emph{dynamic software upgrade} @~cite{Hayden2012}.
 Notable exceptions include
 CLOS’s support for update of instances of redefined classes @~cite{Bobrow1988} and
 Erlang’s support for code upgrade in running processes @~cite{Armstrong2003}.
+
 Dynamic interactions may also leave a computation in a state
 for which the migration procedure provides no transformation.
 Indeed, difficult corner cases may arise that are too expensive
@@ -853,6 +862,11 @@ A migrating back-computation may then fall back to dynamically handling those ca
 possibly with interactive human or AI assistance.
 Failing to handle them, it may abort the attempted migration,
 possibly to retry later when better prepared.
+
+In any case, programming in a reflective system will probably require extensions
+to the design and implementation of programming languages.
+
+@subsection{Mechanizing the Semantic Tower}
 
 I don’t yet know how best to specify the semantics of computations,
 their equivalences and transformations, before or during runtime.
@@ -889,14 +903,19 @@ of software artifacts for Bagatelle.@note{
   Rocq lacks built-in quotients; it is compatible with univalence,
   which the Coq-HoTT library assumes as an axiom,
   but this axiom supplies no reduction rule for transport along the resulting paths.}
+
 So far, I have formalized implementations, observability and completeness
 in categorical terms in Cubical Agda,
 and proved sufficient conditions for observability and completeness to be preserved by composition
 @~cite{Rideau2026Towers}.
-But I do not yet have any of the rest of the logical infrastructure,
-nor do I yet have a clear plan to integrate this formalism into the rest of Bagatelle.
-
-@section{Conclusion}
+Interestingly enough, observability alone does not compose:
+a safe point for the lower implementation layer
+may still yield an intermediate state that
+must be further made safe for the higher implementation layer,
+whose further transition must then be lowered to the hypomost computation.
+That is where completeness,
+the ability to lower any suitable hyper-transition down to a hypo-transition,
+helps achieve the composed observability.
 
 @subsection{Formal Challenges}
 
@@ -920,7 +939,7 @@ The ability to agree on the meaning and purpose of computations
 may actually be a key ingredient of solutions to the infamous “AI alignment problem”.
 And it can help an AI not kill itself and others as it attempts “Recursive Self-Improvement”.
 
-@subsection{Bagatelle}
+@section{Future Work}
 
 Some of the ideas above have already been implemented, many times, in special cases,
 and are just waiting for a generic framework in which to implement them again as general tools.
@@ -934,10 +953,8 @@ enough code for all the services you expect from an operating system.
 Then comes the ongoing burden of maintaining all the correctness proofs
 as the system evolves and further code is added or modified.
 These costs made a system of this scope unaffordable to build by hand until now.
-However, recent AI code generation, checked with formal methods, can now overcome these costs.
-And the same AI that makes reflection affordable also makes it necessary:
-in an age of code abundance, simplicity, auditability and least authority
-stop being virtues and become requirements.
+However, recent AI code generation can now overcome these costs,
+as argued in @secref{PoR}.
 
 Bagatelle is the experiment I am working on,
 a deliberately modest first step towards implementing and demonstrating this vision.
