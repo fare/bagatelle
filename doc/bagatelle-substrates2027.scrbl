@@ -114,6 +114,10 @@ to provide new services or adapt to changing situations.
   I show how implementation layers enable security policies defined
   at the right level of abstraction.
   I show how using back-computations instead of libraries can enhance security.}
+@item{@bold{Formal Foundations}:
+  I have mechanized a categorical theory of implementations in Cubical Agda
+  and proved sufficient conditions for observability (enriched by completeness)
+  to be preserved by composition.}
 @item{@bold{Research & Development Opportunity}:
   I explain why reflective architecture makes sense in the age of AI,
   yielding simpler and safer code, while AI can provide the missing coding labor.
@@ -232,11 +236,11 @@ growing concerns in an age of code abundance.}
 survive more changes and serve in more contexts.
 It also makes it cheaper for programmers to change their minds, even after deployment,
 and explore, adapt, upgrade and evolve their software.}
-@item{AIs can thus do more, faster, cheaper, safer, with fewer tokens—and
+@item{AIs can thus do more, faster, cheaper and safer, with fewer tokens—and
 produce artifacts beyond what is possible without reflection, pushing the frontier.
-Economic competition will then make it unavoidable.
-Therefore, in an age of code abundance, radical simplicity and auditable security
-stop being virtues and become requirements.}]
+Economic competition will then make it unavoidable.}
+@item{Therefore, in an age of code abundance, radical simplicity and auditable security
+cease to be mere virtues and become requirements; and to achieve them, so does reflection.}]
 
 Conversely, I expect advances in AI to help overcome the obstacles I faced in the 1990s:
 
@@ -343,8 +347,8 @@ of some more abstract “base computations” (and their “base objects”).
 When one computation implements another, I call
 the one doing the implementing the @emph{hypo-computation}, and
 the one being implemented the @emph{hyper-computation}.
-In diagrams, I do put the more abstract hyper-states above and the hypo-states below
-@~cite{Rideau2018Climbing}.
+In diagrams @~cite{Rideau2018Climbing},
+I put the more abstract hyper-states above and the hypo-states below.
 
 In the story above, the x86-64 computation on your desktop and
 the AArch64 computation on your laptop are two different hypo-computations.
@@ -816,7 +820,7 @@ and seamlessly move the service beyond what any given server allows.
 
 @section{Formal Foundations}
 
-@subsection{Observations Up To Equivalence}
+@subsection{Observations Up to Equivalence}
 
 A challenge in defining computations is specifying the structure of observations
 that must be preserved—up to some equivalence relation,
@@ -836,13 +840,13 @@ By giving the system a suitable hyper-computation as the new lower limit
 at which the computation may be observed and cared about,
 the developer may specify what to keep about the computation and its state
 and what to discard or modify about its previous semantics;
-by further giving a suitable hypo-computation as the new-new lower limit
+by subsequently giving a suitable hypo-computation as the new-new lower limit
 at which the computation may be observed and cared about,
 he may then add new or modified semantics to the computation.
 A forbidden semantic change at one layer can be an ordinary transition at a higher layer,
 that is then cast back in stone at a new lower layer.
 This is good reason to closely guard the capability to act at higher layers
-and to change the boundaries of computations.
+or to change the boundaries of computations.
 
 @subsection{Programming Language Support}
 
@@ -851,7 +855,7 @@ but offer little support for transforming its running state when the code change
 and face the familiar problems of @emph{schema upgrade}
 and @emph{dynamic software upgrade} @~cite{Hayden2012}.
 Notable exceptions include
-CLOS’s support for update of instances of redefined classes @~cite{Bobrow1988} and
+CLOS’s support for updating instances of redefined classes @~cite{Bobrow1988} and
 Erlang’s support for code upgrade in running processes @~cite{Armstrong2003}.
 
 Dynamic interactions may also leave a computation in a state
@@ -863,8 +867,10 @@ possibly with interactive human or AI assistance.
 Failing to handle them, it may abort the attempted migration,
 possibly to retry later when better prepared.
 
-In any case, programming in a reflective system will probably require extensions
-to the design and implementation of programming languages.
+To take advantage of principled reflection,
+future programming languages will thus have to be extended
+to support specifying how running computations may evolve,
+much as they already support specifying how computations may start.
 
 @subsection{Mechanizing the Semantic Tower}
 
@@ -883,9 +889,12 @@ With HoTT’s univalence, every equivalence between types yields
 a path along which you can transport structures:
 the computations, their states and effects, their desired properties,
 and the proofs of these properties.
-You can then automatically and coherently migrate between your implementations
-not just isolated computation states, but
-entire sets of related structures and their logical constraints.
+Where such equivalences are available, you can thus automatically
+and coherently transport not just isolated computation states,
+but entire families of related structures and their logical constraints.
+Of course, two implementations of the same computation need not
+have equivalent state spaces; this is precisely why we need
+a more general theory of implementations.
 
 To avoid the maddening bookkeeping when reasoning about equivalence between computations,
 and to entertain the hope of computing migration paths with univalence,
@@ -904,18 +913,19 @@ of software artifacts for Bagatelle.@note{
   which the Coq-HoTT library assumes as an axiom,
   but this axiom supplies no reduction rule for transport along the resulting paths.}
 
-So far, I have formalized implementations, observability and completeness
-in categorical terms in Cubical Agda,
-and proved sufficient conditions for observability and completeness to be preserved by composition
+So far, I have formalized implementations in categorical terms in Cubical Agda,
+and proved sufficient conditions for observability to be preserved by composition
 @~cite{Rideau2026Towers}.
-Interestingly enough, observability alone does not compose:
-a safe point for the lower implementation layer
-may still yield an intermediate state that
-must be further made safe for the higher implementation layer,
-whose further transition must then be lowered to the hypomost computation.
-That is where completeness,
-the ability to lower any suitable hyper-transition down to a hypo-transition,
-helps achieve the composed observability.
+Interestingly, observability alone does not compose.
+An observable state for the lower implementation layer
+may be an unobservable intermediate point for the layer above.
+Observability of the upper implementation tells us how to reach an upper observable state from there.
+But can the lower computation realize a transition corresponding to this upper recovery
+from its current (observable) state?
+That is where @emph{completeness} comes in:
+the ability to lower any suitable hyper-transition down to a suitable hypo-transition
+from any corresponding observable hypo-state.
+An appropriate pairing of observability and completeness does compose.
 
 @subsection{Formal Challenges}
 
@@ -943,7 +953,7 @@ And it can help an AI not kill itself and others as it attempts “Recursive Sel
 
 Some of the ideas above have already been implemented, many times, in special cases,
 and are just waiting for a generic framework in which to implement them again as general tools.
-(The bibliography below only gives a glimpse of the related works.)
+(The bibliography below gives only a glimpse of the related work.)
 Many of the ideas above have never been implemented at all.
 Since the 1990s, TUNES has been my proposal for implementing them together @~cite{Rideau1995}
 by organizing software using reflection, for which I have since identified three axes.
@@ -953,7 +963,7 @@ enough code for all the services you expect from an operating system.
 Then comes the ongoing burden of maintaining all the correctness proofs
 as the system evolves and further code is added or modified.
 These costs made a system of this scope unaffordable to build by hand until now.
-However, recent AI code generation can now overcome these costs,
+However, AI-assisted programming and formal verification change these economics,
 as argued in @secref{PoR}.
 
 Bagatelle is the experiment I am working on,
