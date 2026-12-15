@@ -1,3 +1,22 @@
+% https://web.mit.edu/Saltzer/www/publications/memos.html
+@TechReport{Saltzer1973,
+  author={Jerome H. Saltzer},
+  title={The “Principle of Least Privilege” and Multics},
+  institution={Massachusetts Institute of Technology, Project MAC},
+  year={1973},
+  month=feb,
+  number={CSR-RFC 35},
+  url={https://web.mit.edu/Saltzer/www/publications/rfc/csr-rfc-035.pdf},
+  note={
+    An early explicit statement of the principle of least privilege,
+    in the context of the Multics protection system, which Saltzer credits to David J. Edwards.
+    It predates Saltzer and Schroeder’s influential 1975 presentation of least privilege
+    as one of the fundamental design principles for protection systems.
+    The principle was later generalized as the Principle of Least Authority
+    (POLA) in capability-security literature.
+  }
+}
+
 @InProceedings{Smith1984,
   author={Brian Cantwell Smith},
   title={Reflection and Semantics in {Lisp}},
@@ -6,8 +25,33 @@
   publisher={ACM},
   year={1984},
   doi={10.1145/800017.800513},
-  url={https://ics.uci.edu/~jajones/INF102-S18/readings/17_Smith84.pdf}
-}
+  url={https://ics.uci.edu/~jajones/INF102-S18/readings/17_Smith84.pdf},
+  note={
+    In {3-Lisp}, a reflective procedure can examine the expression being evaluated, its environment
+    and its continuation. The evaluator itself is written in the language whose semantics it defines.
+  }}
+
+% https://www.researchgate.net/publication/220178512_Common_Lisp_Object_System_Specification_X2JI3_Document_88-002R
+% doi={10.1007/bf01806962}, https://link.springer.com/content/pdf/10.1007/bf01806962.pdf => 1989 publication in Lisp and Symbolic Computation
+% https://www-old.sigmod.org/publications/dblp/db/journals/sigplan/sigplan23.html
+% ch1 https://dreamsongs.com/Files/concepts.pdf
+% ch2 https://dreamsongs.com/Files/Functions.pdf
+@Article{Bobrow1988,
+  title={Common Lisp Object System Specification X3J13},
+  author={Daniel G. Bobrow and Linda G. DeMichiel and Richard P. Gabriel and Sonya E. Keene and Gregor Kiczales and David A. Moon},
+  journal={SIGPLAN Notices 23 (Special Issue)},
+  year={1988},
+  month=sep,
+  url={https://softwarepreservation.computerhistory.org/LISP/common_lisp_family.html},
+  note={
+    On June 15, 1988, X3J13 accepted the first two chapters of this specification
+    for inclusion in Common Lisp.
+    Chapter 2 illustrates {update-instance-for-redefined-class}
+    by converting Cartesian coordinates to polar coordinates while preserving object identity.
+    There is no corresponding protocol for updating existing activation records.
+    For the separate issue of when compiled calls must respect redefinition,
+    see the Common Lisp HyperSpec, section 3.2.2.3, on {notinline}.
+    The Common Lisp standard has no treatment of concurrency.}}
 
 @Article{Wand1988,
   author={Mitchell Wand and Daniel P. Friedman},
@@ -18,18 +62,21 @@
   pages={11--37},
   year={1988},
   doi={10.1007/BF01806174},
-  url={https://www.lirmm.fr/~dony/enseig/MR/notes-etudes/mystery-tower-revealed.pdf}
-}
+  url={https://www.lirmm.fr/~dony/enseig/MR/notes-etudes/mystery-tower-revealed.pdf},
+  note={
+    Gives a nonreflective semantics for a conceptually infinite tower of interpreters.
+    The trick is to only represent as much of the tower as the computation demands.}}
 
 @Misc{Bawden1989,
   author={Alan Bawden},
   title={PCLSRing: Keeping Process State Modular},
   year={1989},
   url={https://fare.tunes.org/tmp/emergent/pclsr.htm},
-  note={ITS mechanism so a process when observed by another,
-    is always safely in userland, never caught “with its pants down” in the middle of a system call.
-    An ad hoc precursor of observability.}
-}
+  note={
+    In {ITS}, one process never catches another “with its pants down” in the middle of a system call.
+    If a transfer is interrupted, the system can adjust its arguments
+    so that restarting the call completes just the remaining work.
+    An ad hoc precursor of observability.}}
 
 @Article{Douglis1991,
   author={Fred Douglis and John Ousterhout},
@@ -39,16 +86,42 @@
   number={8},
   pages={757--785},
   year={1991},
-  url={https://web.stanford.edu/~ouster/cgi-bin/papers/migration-spe.pdf}
-}
+  url={https://web.stanford.edu/~ouster/cgi-bin/papers/migration-spe.pdf},
+  note={A {Sprite} process can move to another machine and keep its process identifier.
+    Its home machine continues to provide some services, making the move transparent
+    at the cost of a residual dependency.}}
 
 @Book{Kiczales1991,
   author={Gregor Kiczales and Jim des Rivières and Daniel G. Bobrow},
   title={The Art of the Metaobject Protocol},
   publisher={MIT Press},
   year={1991},
-  url={https://mitpress.mit.edu/9780262610742/the-art-of-the-metaobject-protocol/}
-}
+  url={https://mitpress.mit.edu/9780262610742/the-art-of-the-metaobject-protocol/},
+  note={
+    This classic book, often known as AMOP,
+    describes how the implementation of an OO system can itself use OO,
+    making it extensible using itself:
+    for instance, a metaclass can specialize how slots of a class are accessed.
+    Such reflective definitions can be used both for richer semantics and higher performance.
+    The feat requires a few manually tied loops to bootstrap the system.
+    Beautiful.
+    Many Common Lisp implementations have adopted some variant of this design,
+    though the full metaobject protocol was never incorporated into the Common Lisp standard.
+  }}
+
+@InProceedings{Hoelzle1992,
+  author={Urs Hölzle and Craig Chambers and David Ungar},
+  title={Debugging Optimized Code with Dynamic Deoptimization},
+  booktitle={Proceedings of the {ACM SIGPLAN} Conference on Programming
+               Language Design and Implementation ({PLDI})},
+  pages={32--43},
+  year={1992},
+  doi={10.1145/143095.143114},
+  url={https://bibliography.selflanguage.org/dynamic-deoptimization.html},
+  note={
+    To debug optimized {Self} code, the system can reconstruct
+    the activation records that inlining eliminated.
+    A concrete example of recovering a higher-level state on demand.}}
 
 @InProceedings{Yokote1992,
   author={Yasuhiko Yokote},
@@ -58,8 +131,11 @@
   publisher={ACM},
   year={1992},
   doi={10.1145/141937.141970},
-  url={https://www.academia.edu/111682463/The_Apertos_reflective_operating_system}
-}
+  url={https://www.academia.edu/111682463/The_Apertos_reflective_operating_system},
+  note={Section 2.3 defines object migration as a change of metaspace.
+    An object can thus change the services governing its execution.
+    Section 3.2.2 distinguishes a change of metaspace
+    from the physical transfer of the object’s contents.}}
 
 @InProceedings{Liedtke1993,
   author={Jochen Liedtke},
@@ -78,13 +154,16 @@
         without application-specific persistence code.}
 }
 
-@PhdThesis{Holzle1994,
+@PhdThesis{Hoelzle1994,
   author={Urs Hölzle},
   title={Adaptive Optimization for {SELF}: Reconciling High Performance with Exploratory Programming},
   school={Stanford University},
   year={1994},
-  url={https://bibliography.selflanguage.org/_static/urs-thesis.pdf}
-}
+  url={https://bibliography.selflanguage.org/_static/urs-thesis.pdf},
+  note={
+    The {Self} system compiles quickly at first, then uses observations of running code
+    to decide what to recompile and how to specialize it.
+    This lets users start work before paying the cost of optimization.}}
 
 @Article{Atkinson1995,
   author={Malcolm P. Atkinson and Ronald Morrison},
@@ -95,19 +174,20 @@
   pages={319--401},
   year={1995},
   doi={10.1007/BF01231642},
-  url={https://archive.cs.st-andrews.ac.uk/papers/download/AM95.pdf}
-}
+  url={https://archive.cs.st-andrews.ac.uk/papers/download/AM95.pdf},
+  note={
+    Separates how long an object lives from its type and the code that manipulates it.
+    A programmer can use the same operations on transient and persistent objects.
+    Liedtke’s experience with persistent processes complements this account.}}
 
 @misc{Rideau1995,
-  author={François-René Rideau et al.},
+  author={François-René Rideau and others},
   title={The {TUNES} Project},
   year={1995},
   url={http://tunes.org},
   note={
     My old dream for changing how software is developed.
-    Useful information is mostly in the mailing-list archives and the wiki.
-  }
-}
+    Useful information is mostly in the mailing-list archives and the wiki.}}
 
 @TechReport{Rees1996,
   author={Jonathan A. Rees},
@@ -115,8 +195,11 @@
   institution={MIT Artificial Intelligence Laboratory},
   number={AI Memo 1564},
   year={1996},
-  url={https://mumble.net/~jar/pubs/secureos/secureos.html}
-}
+  url={https://mumble.net/~jar/pubs/secureos/secureos.html},
+  note={
+    In {Scheme 48}, an agent’s evaluation environment determines which objects it can reach.
+    Lexical scope and controlled access to references
+    let mutually suspicious agents share a language runtime.}}
 
 @InProceedings{Flatt2002,
   author={Matthew Flatt},
@@ -124,24 +207,50 @@
   booktitle={International Conference on Functional Programming},
   year={2002},
   doi={10.1145/581478.581486},
-  url={https://www-old.cs.utah.edu/plt/publications/macromod.pdf}
-}
+  url={https://www-old.cs.utah.edu/plt/publications/macromod.pdf},
+  note={
+    Shows how to compile modules separately even when one module supplies macros to another.
+    Code needed to expand a program may itself depend on code at yet earlier stages.}}
+
+% https://erlang.org/download/armstrong_thesis_2003.pdf
+@PhDThesis{Armstrong2003,
+  author={Joe Armstrong},
+  title={Making reliable distributed systems in the presence of software errors},
+  school={Royal Institute of Technology, Stockholm, Sweden},
+  year={2003},
+  url={https://nbn-resolving.org/urn:nbn:se:kth:diva-3658},
+  biburl={https://dblp.org/rec/phd/basesearch/Armstrong03.bib},
+  note={
+    Actors taken seriously into production.
+    Section 3.8 explains how two versions of a module can coexist.
+    A local call stays in the caller’s version of the module.
+    A fully qualified call enters the current version.
+    Loading a third version purges the oldest and kills processes still executing it.
+    Armstrong recommends a tail call so there is no need to return to old code.
+    In Figure 4.7 the server changes its handler and keeps its state.
+    Compatibility between successive implementations remains the programmer's responsibility.}}
 
 @TechReport{Miller2003,
   author={Mark S. Miller and Ka-Ping Yee and Jonathan Shapiro},
   title={Capability Myths Demolished},
   institution={Johns Hopkins University},
   year={2003},
-  url={https://srl.cs.jhu.edu/pubs/SRL2003-02.pdf}
-}
+  url={https://srl.cs.jhu.edu/pubs/SRL2003-02.pdf},
+  note={
+    Examines three misconceptions about capabilities
+    concerning their equivalence to access control lists, confinement and revocation.
+    Distinguishes authority obtained through an explicit reference from ambient authority.}}
 
 @PhdThesis{Miller2006,
   author={Mark S. Miller},
   title={Robust Composition: Towards a Unified Approach to Access Control and Concurrency Control},
   school={Johns Hopkins University},
   year={2006},
-  url={https://jscholarship.library.jhu.edu/bitstream/handle/1774.2/873/markm-thesis.pdf}
-}
+  url={https://jscholarship.library.jhu.edu/bitstream/handle/1774.2/873/markm-thesis.pdf},
+  note={
+    Develops the object-capability approach to composing mutually suspicious programs.
+    Miller’s Solitaire game needs authority to save a score in a file the user selects.
+    That need gives it no claim on the rest of the filesystem.}}
 
 @InProceedings{Plotkin2009,
   author={Gordon Plotkin and Matija Pretnar},
@@ -149,8 +258,27 @@
   booktitle={European Symposium on Programming},
   year={2009},
   doi={10.1007/978-3-642-00590-9_7},
-  url={https://www.research.ed.ac.uk/files/17909848/Plotkin_Pretnar_2009_Handlers_of_Algebraic_Effects.pdf}
-}
+  url={https://www.research.ed.ac.uk/files/17909848/Plotkin_Pretnar_2009_Handlers_of_Algebraic_Effects.pdf},
+  note={
+    Gives a semantics to handlers of algebraic effects.
+    A computation can request an operation while a surrounding handler supplies its meaning.
+    In my terminology this illustrates one of the jobs of a back-computation.}}
+
+@TechReport{Rutkowska2010,
+  author={Joanna Rutkowska and Rafal Wojtczuk},
+  title={{Qubes OS} Architecture},
+  institution={Invisible Things Lab},
+  number={Version 0.3},
+  month=jan,
+  year={2010},
+  url={https://www.qubes-os.org/attachment/doc/arch-spec-0.3.pdf},
+  note={
+    Describes a security-oriented operating system using hardware
+    virtualization to isolate mutually distrustful applications
+    into separate security domains, with a privileged administrative
+    domain controlling their execution and mediating user interaction.
+    An example of separating control planes using conventional
+    virtualization technology.}}
 
 @InProceedings{Hayden2012,
   author={Christopher M. Hayden and Edward K. Smith and Michail Denchev and
@@ -160,8 +288,11 @@
   publisher={ACM},
   year={2012},
   doi={10.1145/2384616.2384635},
-  url={https://www.cs.umd.edu/~mwh/papers/hayden12kitsune.html}
-}
+  url={https://www.cs.umd.edu/~mwh/papers/hayden12kitsune.html},
+  note={
+    In {Kitsune}, programmers mark points at which a running {C} program can be updated.
+    They can also specify how to transform its state,
+    leaving the system to generate the code that traverses it.}}
 
 @InProceedings{Roesner2012,
   author={Franziska Roesner and Tadayoshi Kohno and Alex Moshchuk and
@@ -171,8 +302,11 @@
   publisher={IEEE},
   year={2012},
   doi={10.1109/SP.2012.24},
-  url={https://www.microsoft.com/en-us/research/publication/user-driven-access-control-rethinking-permission-granting-in-modern-operating-systems-2/}
-}
+  url={https://www.microsoft.com/en-us/research/publication/user-driven-access-control-rethinking-permission-granting-in-modern-operating-systems-2/},
+  note={
+    A user’s ordinary interactions with trusted interface elements
+    can authorize access to particular resources.
+    Selecting a file can designate the file and grant access in a single gesture.}}
 
 @Article{Amin2018,
   author={Nada Amin and Tiark Rompf},
@@ -181,12 +315,12 @@
   volume={2},
   number={POPL},
   articleno={52},
-  pages={52:1--52:33},
+  %%pages={52:1--52:33},
   year={2018},
   doi={10.1145/3158140},
   url={https://namin.seas.harvard.edu/pubs/popl-collapsing-towers.pdf},
   note={Uses staging and stage polymorphism to collapse
-        arbitrary many levels of interpretation into a single compilation pass,
+        arbitrarily many levels of interpretation into a single compilation pass,
         eliminating interpretive overhead.
         Extends the technique to a conceptually infinite reflective tower
         with dynamically modifiable semantics.
@@ -203,8 +337,27 @@
   publisher={ACM},
   year={2018},
   doi={10.1145/3192366.3192396},
-  url={https://www.diag.uniroma1.it/~delia/papers/pldi18.pdf}
-}
+  url={https://www.diag.uniroma1.it/~delia/papers/pldi18.pdf},
+  note={
+    Models on-stack replacement by mapping program points between versions
+    and supplying compensation code to reconstruct live values.
+    Such mappings can be composed as successive optimizations transform the program.}}
+
+@Article{Flueckiger2018,
+  author={Olivier Flückiger and Gabriel Scherer and Ming-Ho Yee and Aviral Goel and Amal Ahmed and Jan Vitek},
+  title={Correctness of Speculative Optimizations with Dynamic Deoptimization},
+  journal={Proceedings of the ACM on Programming Languages},
+  year={2018},
+  month=jan,
+  volume={2},
+  number={POPL},
+  eid={49},
+  doi={10.1145/3158137},
+  url={https://arxiv.org/abs/1711.03050},
+  note={
+    Gives a semantics for speculative optimizations with explicit deoptimization points.
+    When an assumption fails, the implementation reconstructs
+    the state needed to resume a less specialized version of the function.}}
 
 @InProceedings{Rideau2018Climbing,
   author={François-René Rideau},
@@ -214,22 +367,29 @@
   month=jan,
   location={Los Angeles, CA, USA},
   url={https://arxiv.org/pdf/2606.04034},
-  note={Short summary on first-class implementations.
-    An implementation is a partial functor from a concrete computation to abstract computation.
+  note={
+    Short summary on first-class implementations.
+    An implementation is a partial functor from a concrete computation to an abstract computation.
     Soundness is functoriality.
-    Other desirable properties include completeness, liveness and observability (of safe-points).
-    A runtime reflection protocol can be extracted from proofs about first-class implementations.}
-}
+    Other desirable properties include completeness, liveness and observability (of safe points).
+    A runtime reflection protocol can be extracted from proofs about first-class implementations.}}
 
 @Misc{Rideau2018Reconciling,
   author={François-René Rideau},
-  title={Reconciling Semantics and Reflection},
+  title={Reconciling Semantics and Reflection: Formalisms, Protocols, Applications and Architecture},
   year={2018},
   url={https://fare.tunes.org/tmp/phd/thesis.pdf},
-  note={Incomplete PhD thesis further developing the ideas summarized in the “Climbing” paper,
-    introducing the three axes of reflection, the generalized concept of migration,
-    and the architecture with back-computations. Unpublished.}
-}
+  note={
+    Unfinished PhD thesis, first written in 1999, extensively rewritten in 2016 and 2017.
+    Develops the theory of implementations summarized in the “Climbing” paper,
+    distinguishes three axes of reflection and
+    discusses migration and the architecture of back-computations.
+
+    While observability was explained in “Climbing”,
+    the rest of the thesis is unpublished, and therefore
+    this paper is the first formal publication to introduce
+    the three axes of reflection, the generalized migration,
+    and the reflective architecture around back-computations.}}
 
 @InProceedings{Abate2019,
   author={Carmine Abate and Roberto Blanco and Deepak Garg and
@@ -259,17 +419,26 @@
   title={{Popcorn Linux}: A Compiler and Runtime for Execution Migration Between Heterogeneous-{ISA} Architectures},
   school={Virginia Polytechnic Institute and State University},
   year={2019},
-  url={https://vtechworks.lib.vt.edu/bitstream/handle/10919/100599/Lyerly_RF_D_2019.pdf}
-}
+  url={https://vtechworks.lib.vt.edu/bitstream/handle/10919/100599/Lyerly_RF_D_2019.pdf},
+  note={
+    The {Popcorn Linux} compiler inserts migration points and records where to find live values.
+    The runtime uses this information to reconstruct a thread’s execution state
+    for a processor with a different instruction set.}}
 
 @Article{Patrignani2019,
   author={Marco Patrignani and Amal Ahmed and Dave Clarke},
   title={Formal Approaches to Secure Compilation: A Survey of Fully Abstract Compilation and Related Work},
   journal={ACM Computing Surveys},
+  volume={51},
+  number={6},
   year={2019},
   doi={10.1145/3280984},
-  url={https://theory.stanford.edu/~mp/mp/CS350-2019_files/a125-patrignani.pdf}
-}
+  url={https://theory.stanford.edu/~mp/mp/CS350-2019_files/a125-patrignani.pdf},
+  note={
+    Surveys fully abstract compilation and related criteria.
+    In particular, preservation of contextual equivalence prevents
+    target contexts from making distinctions between implementations
+    that no source context can make between the original programs.}}
 
 @Article{Vezzosi2019,
   author={Andrea Vezzosi and Anders Mörtberg and Andreas Abel},
@@ -281,8 +450,12 @@
   numpages={29},
   year={2019},
   doi={10.1145/3341691},
-  url={https://staff.math.su.se/anders.mortberg/papers/cubicalagda.pdf}
-}
+  url={https://staff.math.su.se/anders.mortberg/papers/cubicalagda.pdf},
+  note={
+    Gives univalence computational content in {Cubical Agda}.
+    Given an equivalence between types, one can obtain
+    a path along which to transport data and proofs.
+    Higher inductive types also admit path constructors.}}
 
 @Article{Barriere2021,
   author={Aurèle Barrière and Sandrine Blazy and Olivier Flückiger and David Pichardie and Jan Vitek},
@@ -294,8 +467,11 @@
   numpages={26},
   year={2021},
   doi={10.1145/3434327},
-  url={https://janvitek.org/pubs/popl21.pdf}
-}
+  url={https://janvitek.org/pubs/popl21.pdf},
+  note={
+    Mechanically verifies a model just-in-time compiler in {Coq}.
+    A speculative optimization records how to resume less specialized code if its assumptions fail.
+    The correctness proof covers this change of implementation.}}
 
 @Unpublished{Rideau2024,
   author={François-René Rideau},
@@ -303,11 +479,9 @@
   year={2024},
   url={https://git.cons.io/mighty-gerbils/gerbil-persist/src/branch/master/persist.md},
   note={
-    I solved (in theory) long-standing issues with orthogonal persistence,
-    including how to replace the upside-down and unmodular programming model based on transactions,
-    to replace them with generalizations of the proven modular concepts of
-    atomic sections and memory barriers.
-    Unpublished manuscript, revised 2026}}
+    I propose to replace the upside-down and unmodular transaction model of persistence
+    with generalizations of two familiar modular concepts, atomic sections and memory barriers.
+    Unpublished manuscript, revised 2026.}}
 
 @InProceedings{Bracha2025,
   author={Gilad Bracha},
@@ -316,5 +490,20 @@
   address={Prague, Czechia},
   year={2025},
   url={https://software-substrates.github.io/proceedings/2025/},
-  note={Vision statement, paper 1.}
-}
+  note={
+    Vision statement, paper 1.
+    Argues for users’ power to reprogram their digital environments live.
+    Distinguishes saving a program on its own from saving the whole world of program and state,
+    and discusses object capabilities as a way to protect users.}}
+
+@Misc{Rideau2026Towers,
+  author={François-René Rideau},
+  title={Towers of Implementations in Cubical Category Theory},
+  howpublished={{Cubical Agda} library},
+  year={2026},
+  url={https://github.com/fare/towers},
+  note={
+    Formalizes implementations as spans of categories,
+    interpreting concrete paths between observable states as abstract paths.
+    Proves sufficient conditions for observability and completeness to be preserved by composition.
+    The proof for observability also requires completeness of the lower implementation.}}
