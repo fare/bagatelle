@@ -7,7 +7,7 @@
 
 @author[#:affiliation @affiliation[#:institution "FormalFoundry.ai"
                                    #:country "USA"]
-        #:email @email{fare@"@"gmail.com}]{François-René Rideau}
+        #:email @email{fahree@"@"gmail.com}]{François-René Rideau}
 
 @abstract{
   Orthogonal persistence, migration of processes across heterogeneous machines,
