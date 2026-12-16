@@ -1099,5 +1099,12 @@ proof that wit runs on more than one substrate.
 
 @(linebreak)
 
+@; Kludge pending https://github.com/racket/scribble/pull/585
+@(require scriblib/autobib)
+@(doi-rendering
+  (λ (doi)
+    (elem #:style "pseudodoi" "doi:"
+          (hyperlink (string-append "https://doi.org/" doi)
+                     (elem #:style 'url doi)))))
 @(generate-bibliography #:sec-title #f)
 @(report-unused-bibtex)

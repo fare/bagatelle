@@ -4,6 +4,7 @@ Baby steps towards [TUNES](https://tunes.org).
 See the vision document
 [Creators, Turtles and Puppeteers:
   Three Axes of Runtime Reflection for Simpler, Safer Computing](https://arxiv.org/abs/2612.24412)
+([my PDF](https://fare.tunes.org/files/cs/bagatelle-substrates2027.pdf))
 
 See the [ROADMAP](doc/ROADMAP.md) towards implementing it.
 

@@ -28,6 +28,8 @@ bagatelle-substrates2027.view: build/bagatelle-substrates2027.pdf
 	$(PDFVIEWER) $< $P
 build/bagatelle-substrates2027.pdf: bagatelle-substrates2027.scrbl bagatelle.bib
 	scribble --dest build --pdf bagatelle-substrates2027.scrbl
+build/bagatelle-substrates2027.tex: bagatelle-substrates2027.scrbl bagatelle.bib
+	scribble --dest build --latex bagatelle-substrates2027.scrbl
 view: bagatelle-substrates2027.view
 slides-2021-scheme-workshop.view: slides-2021-scheme-workshop.rkt
 pdf: build/bagatelle-substrates2027.pdf
