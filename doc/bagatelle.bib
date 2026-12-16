@@ -1,3 +1,57 @@
+@Article{Goedel1931,
+  author={Kurt Gödel},
+  title={Über formal unentscheidbare Sätze der {Principia Mathematica}
+         und verwandter Systeme {I}},
+  journal={Monatshefte für Mathematik und Physik},
+  volume={38},
+  number={1},
+  pages={173--198},
+  year={1931},
+  doi={10.1007/BF01700692},
+  url={https://link.springer.com/article/10.1007/BF01700692},
+  note={
+     Gödel famously proves the incompleteness of sufficiently expressive formal systems
+     by applying Cantor’s diagonal argument to an arithmetic encoding of logic within itself.
+     This paper is thus the foundational work on effective reflection.}}
+
+@Article{McCarthy1960,
+  author={John McCarthy},
+  title={Recursive Functions of Symbolic Expressions
+         and Their Computation by Machine, Part {I}},
+  journal={Communications of the ACM},
+  volume={3},
+  number={4},
+  pages={184--195},
+  year={1960},
+  month=apr,
+  doi={10.1145/367177.367199},
+  url={https://www.cs.cmu.edu/~crary/819-f09/McCarthy60.pdf},
+  note={
+    McCarthy introduces {LISP}, a minimal language for manipulating symbolic expressions,
+    and shows how naturally it lends itself to the reflection technique
+    that Gödel had introduced for logical systems.
+    Where Gödel had to encode formulas as numbers,
+    Lisp programs are already symbolic expressions.}}
+
+@Article{Lampson1973,
+  author={Butler W. Lampson},
+  title={A Note on the Confinement Problem},
+  journal={Communications of the ACM},
+  volume={16},
+  number={10},
+  pages={613--615},
+  year={1973},
+  month=oct,
+  doi={10.1145/362375.362389},
+  url={https://crypto.stanford.edu/cs155old/cs155-spring10/papers/confinement.pdf},
+  note={
+    How can a user employ a possibly malicious service
+    without allowing it to communicate his private information to others?
+    Identifies several ways in which information may be leaked,
+    including through the use of shared resources and covert channels.
+    A computation may legitimately need sweeping powers of observation
+    while requiring very little authority to communicate what it observes.}}
+
 % https://web.mit.edu/Saltzer/www/publications/memos.html
 @TechReport{Saltzer1973,
   author={Jerome H. Saltzer},
@@ -17,6 +71,17 @@
   }
 }
 
+@Book{Hofstadter1979,
+  author={Douglas R. Hofstadter},
+  title={Gödel, Escher, Bach: An Eternal Golden Braid},
+  publisher={Basic Books},
+  year={1979},
+  note={
+    The paragon of literary reflection:
+    levels of description, self-reference, infinite regressions,
+    and the “strange loops” of tangled hierarchies.
+    More poetic and inspiring than illuminating, but a great enjoyment.}}
+
 @InProceedings{Smith1984,
   author={Brian Cantwell Smith},
   title={Reflection and Semantics in {Lisp}},
@@ -30,6 +95,26 @@
     In {3-Lisp}, a reflective procedure can examine the expression being evaluated, its environment
     and its continuation. The evaluator itself is written in the language whose semantics it defines.
   }}
+
+@Article{Thompson1984,
+  author={Ken Thompson},
+  title={Reflections on Trusting Trust},
+  journal={Communications of the ACM},
+  volume={27},
+  number={8},
+  pages={761--763},
+  year={1984},
+  month=aug,
+  doi={10.1145/358198.358210},
+  url={https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf},
+  note={
+    In his Turing Award lecture, Thompson describes how a malicious compiler
+    can perpetuate its own corruption across successive recompilations,
+    even after all traces of the corruption have been removed from the source code.
+    In my terminology, a malicious ante-program can compromise
+    an otherwise trustworthy post-program.
+    The integrity of a computation may similarly depend on
+    its hypo-programs and back-programs.}}
 
 % https://www.researchgate.net/publication/220178512_Common_Lisp_Object_System_Specification_X2JI3_Document_88-002R
 % doi={10.1007/bf01806962}, https://link.springer.com/content/pdf/10.1007/bf01806962.pdf => 1989 publication in Lisp and Symbolic Computation
@@ -201,6 +286,26 @@
     Lexical scope and controlled access to references
     let mutually suspicious agents share a language runtime.}}
 
+@InProceedings{Myers1997,
+  author={Andrew C. Myers and Barbara Liskov},
+  title={A Decentralized Model for Information Flow Control},
+  booktitle={Proceedings of the Sixteenth ACM Symposium
+             on Operating Systems Principles ({SOSP})},
+  publisher={ACM},
+  pages={129--142},
+  year={1997},
+  month=oct,
+  doi={10.1145/268998.266669},
+  url={https://www.cs.cornell.edu/andru/papers/iflow-sosp97/},
+  note={
+    A decentralized model in which multiple mutually distrustful principals
+    can independently impose restrictions on the dissemination of information.
+    Labels on derived information combine the restrictions imposed
+    on its sources, and suitably authorized principals can relax
+    their own restrictions through declassification.
+    Particularly relevant when a service aggregates information
+    from computations that must otherwise remain mutually isolated.}}
+
 @InProceedings{Flatt2002,
   author={Matthew Flatt},
   title={Composable and Compilable Macros: You Want It When?},
@@ -251,6 +356,24 @@
     Develops the object-capability approach to composing mutually suspicious programs.
     Miller’s Solitaire game needs authority to save a score in a file the user selects.
     That need gives it no claim on the rest of the filesystem.}}
+
+@InProceedings{Krstic2007,
+  author={Ivan Krstić and Simson L. Garfinkel},
+  title={{Bitfrost}: The {One Laptop per Child} Security Model},
+  booktitle={Proceedings of the Third Symposium
+             on Usable Privacy and Security ({SOUPS})},
+  publisher={ACM},
+  pages={132--142},
+  year={2007},
+  doi={10.1145/1280680.1280697},
+  url={https://cups.cs.cmu.edu/soups/2007/proceedings/p132_krstic.pdf},
+  note={
+    Among many interesting ideas, the authors recognize that
+    permissions relatively innocuous in isolation may be dangerous in combination.
+    Thus, by default, a program may be granted general read access
+    to documents of a given type, or network access, but not both.
+    How to generalize such policies to an open-ended universe
+    of user-defined capabilities?}}
 
 @InProceedings{Plotkin2009,
   author={Gordon Plotkin and Matija Pretnar},
@@ -387,9 +510,13 @@
 
     While observability was explained in “Climbing”,
     the rest of the thesis is unpublished, and therefore
-    this paper is the first formal publication to introduce
-    the three axes of reflection, the generalized migration,
-    and the reflective architecture around back-computations.}}
+    the present paper is the first formal publication to introduce
+    the three axes of reflection, generalized migration,
+    and the reflective architecture around back-computations.
+
+    The thesis introduction explains my careful choice for the prefixes replacing meta and base,
+    and discusses alternatives considered, some less suitable for polite company than others.
+}}
 
 @InProceedings{Abate2019,
   author={Carmine Abate and Roberto Blanco and Deepak Garg and
@@ -440,6 +567,28 @@
     target contexts from making distinctions between implementations
     that no source context can make between the original programs.}}
 
+@InProceedings{Ramananandro2019,
+  author={Tahina Ramananandro and Antoine Delignat-Lavaud and
+          Cédric Fournet and Nikhil Swamy and Tej Chajed and
+          Nadim Kobeissi and Jonathan Protzenko},
+  title={{EverParse}: Verified Secure {Zero-Copy} Parsers
+         for Authenticated Message Formats},
+  booktitle={28th USENIX Security Symposium},
+  publisher={USENIX Association},
+  pages={1465--1482},
+  year={2019},
+  month=aug,
+  url={https://www.usenix.org/conference/usenixsecurity19/presentation/delignat-lavaud},
+  note={
+    Generates efficient parsers and serializers together with
+    machine-checked correctness guarantees from common descriptions
+    of binary message formats.
+    Besides memory safety and agreement between parsing and serialization,
+    the authors establish uniqueness of binary representations,
+    an important property when authenticating messages.
+    An example of how formal methods and metaprogramming can jointly
+    reduce the cost of securing communication boundaries.}}
+
 @Article{Vezzosi2019,
   author={Andrea Vezzosi and Anders Mörtberg and Andreas Abel},
   title={{Cubical Agda}: A Dependently Typed Programming Language with Univalence and Higher Inductive Types},
@@ -473,6 +622,27 @@
     A speculative optimization records how to resume less specialized code if its assumptions fail.
     The correctness proof covers this change of implementation.}}
 
+@InProceedings{Ferreira2021,
+  author={Gabriel Ferreira and Limin Jia and Joshua Sunshine
+          and Christian Kästner},
+  title={Containing Malicious Package Updates in {npm}
+         with a Lightweight Permission System},
+  booktitle={43rd IEEE/ACM International Conference
+             on Software Engineering ({ICSE})},
+  publisher={IEEE},
+  pages={1334--1346},
+  year={2021},
+  doi={10.1109/ICSE43902.2021.00121},
+  url={https://www.andrew.cmu.edu/user/liminjia/research/papers/npm-permissions-icse21.pdf},
+  note={
+    Investigates restricting the authority of individual software dependencies
+    to contain the damage caused by malicious package updates.
+    The proposed permission system is deliberately coarse-grained,
+    with special treatment for metaprogramming facilities that might
+    otherwise circumvent restrictions on access to resources.
+    Illustrates both the benefits of least authority within a program
+    and the difficulty of retrofitting it to an existing language ecosystem.}}
+
 @Unpublished{Rideau2024,
   author={François-René Rideau},
   title={Orthogonal Persistence, the Model},
@@ -481,6 +651,8 @@
   note={
     I propose to replace the upside-down and unmodular transaction model of persistence
     with generalizations of two familiar modular concepts, atomic sections and memory barriers.
+    This removes an important mismatch between the usual programming model and orthogonal persistence,
+    which might explain why orthogonal persistence failed to gain ground in the past.
     Unpublished manuscript, revised 2026.}}
 
 @InProceedings{Bracha2025,
@@ -495,6 +667,31 @@
     Argues for users’ power to reprogram their digital environments live.
     Distinguishes saving a program on its own from saving the whole world of program and state,
     and discusses object capabilities as a way to protect users.}}
+
+@InProceedings{Debenedetti2026,
+  author={Edoardo Debenedetti and Ilia Shumailov and Tianqi Fan and
+          Jamie Hayes and Nicholas Carlini and Daniel Fabian and
+          Christoph Kern and Chongyang Shi and Andreas Terzis and Florian Tramèr},
+  title={Defeating Prompt Injections by Design},
+  booktitle={2026 IEEE Conference on Secure
+             and Trustworthy Machine Learning ({SaTML})},
+  publisher={IEEE},
+  pages={587--618},
+  year={2026},
+  month=mar,
+  doi={10.1109/SaTML68715.2026.00040},
+  url={https://arxiv.org/abs/2503.18813},
+  note={
+    In my terminology, indirect prompt injection exploits a failure of evaluation staging:
+    untrusted data intended for a post-computation is unwittingly
+    interpreted as instructions to its ante-computation.
+    {CaMeL} restores staging discipline by generating a program
+    from the trusted user query before processing untrusted data,
+    then uses information flow tracking to enforce security policies
+    on tool invocations.
+    A nice illustration of the interaction between evaluation stages
+    and control planes.}}
+
 
 @Misc{Rideau2026Towers,
   author={François-René Rideau},

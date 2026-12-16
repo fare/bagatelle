@@ -1,6 +1,6 @@
 #lang scribble/acmart @sigplan @screen @review @nonacm
 @; Substrates 2027 submission (ACM SIGPLAN format, as required by the call).
-@; Build with: scribble --pdf bagatelle-substrates2027.scrbl
+@; Build with: make bagatelle-substrates2027.view
 
 @title{Creators, Turtles and Puppeteers}
 @subtitle{Three Axes of Runtime Reflection for Simpler, Safer Computing}
@@ -10,32 +10,33 @@
         #:email @email{fare@"@"gmail.com}]{François-René Rideau}
 
 @abstract{
-  Orthogonal persistence, migration of running processes
-  across machines and processor architectures, live reoptimization,
-  dynamic software upgrades and security based on fine-grained capabilities—these features
+  Orthogonal persistence, migration of processes across heterogeneous machines,
+  live reoptimization, dynamic software upgrades and fine-grained object capabilities—these features
   have each been separately achieved before through heroic engineering.
   I argue that a reflective architecture can automatically provide
   all these features together to every program,
   thereby significantly simplifying software development.
 
-  To describe this architecture, I distinguish
-  three well-defined axes of reflection often conflated under the prefix “meta”:
-  evaluation stages (@emph{ante}/@emph{post}: what prepares a computation),
-  implementation layers (@emph{hypo}/@emph{hyper}: what implements it),
-  and control planes (@emph{back}/@emph{front}: who controls it).
+  To make reflection more principled, I break down the conflated notion of meta-level
+  along three well-defined axes:
+  evaluation stages (@emph{ante}/@emph{post}, what prepares a computation),
+  implementation layers (@emph{hypo}/@emph{hyper}, what implements it),
+  and control planes (@emph{back}/@emph{front}, who controls it).
 
-  I introduce a general concept of migration, wherein a back-computation changes
-  its front-computation's hypo-computation while preserving observable behavior.
+  I introduce a general concept of migration, wherein a back-computation
+  changes the implementation of the computation it controls
+  while preserving that computation’s observable behavior.
   Not only can back-computations and migration provide the features listed above,
-  but they can also enable a much safer division of authority between components than libraries do,
-  improve performance and flexibility compared to service-oriented architecture,
-  and empower users to adapt and control their own computations in ways
-  unforeseen by the original programmers.
+  but they can also combine the performance of libraries with the isolation of services,
+  and can surpass both by specializing code to runtime conditions,
+  while empowering users to adapt and control their computations.
 
   I outline formal concepts of observability and faithful implementation
-  on which the system's soundness rests, and
-  explain why AI-generated code checked with formal methods
-  makes such systems newly affordable, and newly necessary.
+  on which the system’s soundness rests.
+  I have mechanized a theory of implementations in Cubical Agda,
+  and proved sufficient conditions for properties enabling migration to compose.
+  I explain why AI-generated code checked with formal methods
+  makes reflective systems newly affordable, and newly necessary.
 
   Finally, I propose Bagatelle, a deliberately minimal prototype, to answer the question:
   can a computation be interrupted at an arbitrary point under one implementation
@@ -91,38 +92,46 @@ to provide new services or adapt to changing situations.
 
 @subsection{Contributions}
 
-@itemlist[
-@item{@bold{Theory of Reflection}:
-  I distinguish three axes of reflection:
-  Evaluation stages tell us what prepares each computation.
-  Implementation layers tell us what implements it.
-  Control planes tell us who controls it.
-  I introduce prefixes “ante/post”, “hypo/hyper” and “back/front”
-  to avoid conflating the “meta/base” entities involved.}
-@item{@bold{Reflective Architecture}:
-  I describe a reflective architecture based on the above axes.
-  I outline formal concepts with which to prove the correctness of a reflective system:
-  faithful implementation to preserve semantic constraints when going down the implementation tower,
-  and observability to recover a higher-level state on the way up.}
-@item{@bold{Advantages of Reflection}:
-  I show how this architecture enables a notion of “migration”
-  that generalizes persistence, mobility, moving garbage collection, JIT compilation,
+@(define (claim x) (subsubsection #:style 'unnumbered x))
+
+@claim{Three Kinds of Meta}
+  I disentangle three notions traditionally conflated under the term “meta-level”:
+  evaluation stages, implementation layers and control planes,
+  for which I introduce the respective prefix pairs
+  “ante/post”, “hypo/hyper” and “back/front”.
+
+@claim{Principled Reflection}
+  I describe a reflective architecture based on these three axes
+  and outline two formal concepts underlying its correctness:
+  faithful implementation to preserve semantic constraints
+  when descending the implementation tower,
+  and observability to recover higher-level states when ascending it.
+
+@claim{Generalized Migration}
+  I show how this architecture enables a general notion of migration
+  that subsumes persistence, mobility, moving garbage collection, JIT compilation,
   console virtualization, instrumentation, and more.
-  I show how migration and back-back-computations can make reflective architecture
-  both more performant and more flexible than service-oriented architecture.}
-@item{@bold{Security via Reflection}:
-  I show how implementation layers enable security policies defined
-  at the right level of abstraction.
-  I show how using back-computations instead of libraries can enhance security.}
-@item{@bold{Formal Foundations}:
+  I explain how migration and back-back-computations can make reflective architecture
+  both more performant and more flexible than service-oriented architecture.
+
+@claim{Finer Division of Authority}
+  I show how implementation layers enable the enforcement of
+  security policies at the appropriate level of abstraction,
+  and how separating back-computations from the front-computations
+  they control allows each to exercise its own authority
+  without entrusting either with their combined authority.
+
+@claim{Mechanized Foundations}
   I have mechanized a categorical theory of implementations in Cubical Agda
-  and proved sufficient conditions for observability (enriched by completeness)
-  to be preserved by composition.}
-@item{@bold{Research & Development Opportunity}:
-  I explain why reflective architecture makes sense in the age of AI,
-  yielding simpler and safer code, while AI can provide the missing coding labor.
+  and proved composition theorems for properties enabling migration.
+
+@claim{An Opportunity for Reflection}
+  I explain why AI makes reflective systems both newly affordable
+  and increasingly necessary, by supplying the labor to build them
+  while exacerbating the problems of software complexity and security
+  that they address.
   Finally, I propose Bagatelle, a deliberately minimal prototype,
-  as a first experiment towards such a reflective system.}]
+  as a first experiment towards such a system.
 
 @section{A Little Story}
 
@@ -238,9 +247,10 @@ It also makes it cheaper for programmers to change their minds, even after deplo
 and explore, adapt, upgrade and evolve their software.}
 @item{AIs can thus do more, faster, cheaper and safer, with fewer tokens—and
 produce artifacts beyond what is possible without reflection, pushing the frontier.
-Economic competition will then make it unavoidable.}
+Economic competition will then make reflection unavoidable.}
 @item{Therefore, in an age of code abundance, radical simplicity and auditable security
-cease to be mere virtues and become requirements; and to achieve them, so does reflection.}]
+cease to be mere virtues and become requirements.
+And so does reflection, as the means to achieve them.}]
 
 Conversely, I expect advances in AI to help overcome the obstacles I faced in the 1990s:
 
@@ -323,13 +333,16 @@ But just-in-time compilation illustrates the more general case.
 
 Though “ante” etymologically means “before”,
 staging is not about temporal but semantic precedence between computations:
-The ante-computation generates a representation that the post-computation evaluates.
+The ante-computation generates a representation of the program and/or execution state
+from which the post-computation will start or resume evaluation.
 Thus, if a computation produces a list of bytes that another computation sums,
 that is ordinary dataflow;
-but if the later computation instead interprets those bytes
+but if the latter computation instead interprets those bytes
 as virtual machine instructions or source code, that is staging.
-The notion assumes an ontological distinction,
-however slim or circumstantial, between code and data.
+Gödel and McCarthy may have dispelled the illusion of
+an ontological distinction between code and data @~cite{Goedel1931 McCarthy1960},
+but security hygiene demands at least that known cheap conversions between the two
+be mediated by suitable capabilities.
 
 This axis of reflection, known as @emph{generative metaprogramming},
 is well understood in theory and practice.
@@ -376,11 +389,11 @@ The property I call @emph{observability} @~cite{Rideau2018Climbing Rideau2018Rec
 which generalizes PCLSRing @~cite{Bawden1989},
 is essential throughout this project:
 it allows a controller to interrupt a running hypo-computation
-and roll back or roll forward its hypo-state to a stable hypo-state from which a hyper-state
+and, at bounded cost,
+roll back or roll forward its hypo-state to a stable hypo-state from which a hyper-state
 (state of the hyper-computation) can be observed.
 Observability enables automatic checkpointing and migration to different hardware.
-Recovery after power loss further requires a durable record of those checkpoints
-from which to reconstruct the computation.
+Recovery after power loss further requires a durable record of those checkpoints.
 
 @emph{Hypo-computations answer the question “What implements this computation?”}
 
@@ -401,7 +414,9 @@ They provide their front-computations with effects and features
 that the front-program does not implement.
 Their interface resembles that of a condition handler in Lisp,
 or an effect handler in some functional languages @~cite{Plotkin2009}:
-they intercept events to and from the front-computation and act accordingly.
+they intercept events to and from the front-computation.
+The actions they take, however, are not arbitrary:
+they must uphold the declared semantics that the front-computation relies on.
 The crucial difference is separation:
 a back-computation has its own state, its own storage, its own capabilities,
 and its own lifecycle, often disjoint from those of its front-computations.
@@ -434,7 +449,12 @@ as discussed below.
   (the “strings” with which to pull the puppets).
   Then the puppeteer also has to manage effects the audience must never see.
   So you realize the puppeteer is himself a puppet in the hands of another puppeteer, and so on,
-  all in the service of telling the same story to the audience.}
+  all in the service of telling the same story to the audience.
+
+  A hierarchy of back-computations, each granting the evaluation and I/O wishes
+  of its front-computations while having its own wishes granted by further back-computations,
+  reminds me of the Genies in “Little Harmonic Labyrinth” @~cite{Hofstadter1979}.
+}
 
 @section{Reflective Architecture}
 
@@ -584,10 +604,8 @@ Alternatively, much back-programming power may be explicitly forfeited
 by running computations in an opaque “secure enclave”.
 
 Each back-computation is itself the front-computation for a further back-back-computation.
-Meanwhile, one or more back-computations,
-all instances of a single general-purpose back-program,
-can often control multiple front-computations.
-This allows for simpler code that need only be audited once to handle a variety of programs.
+A single general-purpose back-program can be audited once, and its instances
+can control umpteen front-computations.
 A trivial back-program, just like a legacy system kernel,
 may “just” translate requests into hardware effects, and that’s all.
 But developers (human or AI) may want a back-program that inserts a monitor
@@ -601,23 +619,39 @@ rather than the hardware itself.@note{
   “If each computation has a further
   ante-computation, hypo-computation or back-computation,
   where does the infinite regress stop?”
-  It doesn’t.
-  It’s creators all the way before, turtles all the way down, and puppeteers all the way back.
+  It doesn’t!
+  It’s creators all the way first, turtles all the way down, and puppeteers all the way back.
   That’s what lazy recursion is for.
   Speak of coinduction if it calms your logician’s nerves.
-  The apparent paradox dissolves when using appropriate formal tools.
-  The relationships between computations and their ante-, hypo- and back-computations
-  change dynamically at runtime,
-  and only finitely many evaluation stages, implementation layers or control planes
-  need to be instantiated at any point in time.
-  The system’s backmost, hypomost, antemost computation can lazily add more
+  The apparent paradox will vanish in a puff of logic.
+  The system’s antemost, hypomost, backmost computation can lazily instantiate further
   ante-computation creators, hypo-computation turtles or back-computation puppeteers on demand,
-  each time introducing one extra layer of virtualization if needed.
-  Even this mother-of-all meta-computation can be further staged, implemented or controlled,
-  inspected, debugged and modified:
-  it can virtualize itself, gaining a new instance of its program
+  each time introducing another level of quotation, emulation or supervision.
+  Even this mother of all meta-computations can be further staged, implemented or controlled,
+  inspected, debugged and manipulated:
+  it can quote, emulate or supervise itself, gaining a new instance of its program
   as its own ante-, hypo- or back-computation,
-  moving the existing computation later, higher or further to the front to make room for the next.}
+  moving the existing computation later, higher or further forward to make room for the next.
+
+  But wait, there’s more!
+  In keeping with the principles of capability-based security,
+  there is no privileged, globally accessible “the system”.
+  The very act of focusing on a computation defines a three-dimensional box
+  whose beginning, bottom and background provide fresh anchors
+  for lazily spawning meta-computations in all three directions.
+  The fractal unfolds wherever you look.
+  Creators all the way first, turtles all the way down, puppeteers all the way back—and
+  @emph{all three, all around, all the way in}.
+
+  Or just drop the pretense of purely functional immutability
+  and embrace imperative programming:
+  there’s a perfectly ordinary finite graph of nested three-dimensional boxes
+  with identities, and you occasionally resize one
+  to make room for more boxes and wires
+  (with rules implementing the model above).
+  Infinity is in the structure of potential interactions,
+  not in the representations used to compute.
+}
 
 In a service-oriented architecture, a server handles requests.
 When each request crosses a process or network boundary,
@@ -635,9 +669,10 @@ if the user is only listening to the soundtrack?
 The video player can skip frames when reading a seekable file,
 or request only audio when using a video streaming service.
 When the picture is wanted again,
-the back-back-computation can migrate the player to an implementation
-that produces both sound and pictures,
-reconstituting its decoder state from the abstract playback state.
+the back-back-computation migrates the player and its back-computation
+from its now-invalidated optimized non-decoder
+to an implementation that produces both sound and pictures,
+at the abstract state reached so far.
 The code may already be cached; if not, it is compiled anew,
 efficiently combining the back- and front-computations without interprocess communication.
 
@@ -645,7 +680,7 @@ A back-computation may thus do much more than service requests:
 it can dynamically change the implementation of the front-computation.
 Such feats are exceptional in legacy systems because
 their correctness burden is too high for human programmers;
-in a reflective system, they become routine,
+in a reflective system, they can become routine,
 with their correctness constraints mechanically checked.
 
 @subsection{When Raw Performance or Legacy Compatibility Matters}
@@ -752,8 +787,8 @@ its identity, memory, objectives, engine, and capabilities.
 Worse still, the victim AI may become a zombie, faithfully pursuing its attacker’s objectives
 with all that it used to be, including the authority entrusted to it.
 An architecture based on least authority will soon become indispensable.
-By moving functionality from libraries into separate back-computations,
-the authority entrusted to each computation can be reduced much further,
+By separating back-computations from the front-computations they control,
+one can divide authority much more finely than with conventional libraries,
 making reflective systems essential to keeping security up and costs down.
 
 @subsection{Faithful Implementation}
@@ -922,10 +957,12 @@ may be an unobservable intermediate point for the layer above.
 Observability of the upper implementation tells us how to reach an upper observable state from there.
 But can the lower computation realize a transition corresponding to this upper recovery
 from its current (observable) state?
-That is where @emph{completeness} comes in:
-the ability to lower any suitable hyper-transition down to a suitable hypo-transition
+That is where @emph{completeness} comes in @~cite{Rideau2018Climbing}:
+the ability to lower any suitable hyper-transition to a suitable hypo-transition
 from any corresponding observable hypo-state.
 An appropriate pairing of observability and completeness does compose.
+These results lay the foundations for automating migration
+across entire towers of implementations.
 
 @subsection{Formal Challenges}
 
@@ -951,48 +988,114 @@ And it can help an AI not kill itself and others as it attempts “Recursive Sel
 
 @section{Future Work}
 
-Some of the ideas above have already been implemented, many times, in special cases,
-and are just waiting for a generic framework in which to implement them again as general tools.
-(The bibliography below gives only a glimpse of the related work.)
-Many of the ideas above have never been implemented at all.
-Since the 1990s, TUNES has been my proposal for implementing them together @~cite{Rideau1995}
-by organizing software using reflection, for which I have since identified three axes.
+@subsection{Building a Large System}
 
-But building a reflective system requires an initial effort to lift into this new architecture
-enough code for all the services you expect from an operating system.
-Then comes the ongoing burden of maintaining all the correctness proofs
-as the system evolves and further code is added or modified.
-These costs made a system of this scope unaffordable to build by hand until now.
-However, AI-assisted programming and formal verification change these economics,
+Some of the ideas above have already been implemented many times in special cases,
+and are just waiting for a common framework in which to become general-purpose tools.
+(The bibliography below gives only a glimpse of the related work.)
+Many others have never been implemented at all.
+Since the 1990s, TUNES has been my proposal for implementing them together @~cite{Rideau1995}
+by organizing software around reflection, of which I have since identified three axes.
+
+However, building a reflective system requires considerable initial effort
+to lift into this new architecture enough code to provide
+all the services expected of an operating system,
+and considerable ongoing effort to keep up with the Joneses.
+Robustness at scale will soon enough require mechanically checked proofs
+of the observability and faithfulness of implementations,
+with comparable costs for developing and maintaining these proofs.
+These costs made a system of this scope unaffordable to build… until now:
+AI-assisted programming and formal verification change the economics,
 as argued in @secref{PoR}.
 
-Bagatelle is the experiment I am working on,
-a deliberately modest first step towards implementing and demonstrating this vision.
+@subsection{Managing Reflection at Scale}
+
+Once a reflective system exists that leverages both back-computations and capabilities,
+there remains the question of how to use these features at scale.
+Bitfrost @~cite{Krstic2007} offers an interesting precedent
+for using simple mutual exclusion rules to prevent dangerous combinations of permissions.
+Generalizing this approach to a reflective system presents a double challenge:
+both the vocabulary of capabilities and
+the three-dimensional geometry of computations within which they are exercised
+are open-ended and subject to change at runtime.
+
+As users exercise their reflective powers and draw more of the surrounding
+meta-context inside the three-dimensional envelope of a computation,
+how can they avoid overextending that envelope?
+Bringing interactions inside the envelope may enable optimizations
+and spare users the trouble of explicitly managing those interactions.
+But the larger the envelope, the more expensive the computation may become
+to observe, persist, migrate or upgrade,
+the more numerous the constraints on its management,
+and the more entangled it may become with other computations,
+until it can no longer usefully migrate
+or its user can no longer comprehend it.
+Meanwhile, its attack surface grows to encompass
+potentially vulnerable or malicious meta-computations @~cite{Thompson1984}.
+
+Conversely, once we have divided our computations into separate domains,
+how can we efficiently validate data crossing their boundaries
+in either direction @~cite{Ramananandro2019},
+from ordinary copy and paste to arbitrary I/O?
+How can we contain supply chain attacks against software @~cite{Ferreira2021}
+and memeware @~cite{Debenedetti2026} alike?@note{
+  I hereby coin “memeware” for the notional substance, made of tokens, that programs stochastic AIs,
+  intermediate between the software of digital computers
+  and the wetware of squishy humans.
+}
+
+AI-assisted long-term sensemaking brings these concerns together.
+A user might want trusted agents to monitor, index and learn from
+the (suitably scrubbed) logs of all his many computations,
+so he may understand and control his activities as a whole
+and train further agents to specialize in his particular needs.
+How can he ensure that these agents will disclose neither the logs
+nor information derived from them to unauthorized parties
+@~cite{Lampson1973 Myers1997},
+and that they will resist poisoning by malicious inputs?@note{
+  The very purpose of acquiring information is to let it influence
+  how one exercises one’s authority.
+  How can one ensure that it will inform rather than subvert
+  the exercise of that authority?
+  One can be manipulated through outright lies,
+  through carefully selected truths,
+  or even through utterances to which truth and falsity do not apply.
+  Unwittingly promoting data to code is but one particularly
+  conspicuous instance of this more general problem.}
+
+@subsection{Bagatelle: Starting with a Small System}
+
+But first things first!
+Bagatelle, the experiment I am working on,
+is a deliberately modest step towards implementing and demonstrating this vision.
 I have barely started. We shall see in a few months how far my limited token credits will take me.
 
 I’m starting with a minimal system (a unary λ-calculus interpreter),
 and will incrementally grow it into one that has all the features I want.
-As soon as it makes sense, I will add the ability to
+The first milestone will be to
 interrupt a computation halfway through a function application and
 resume it under a different implementation of the language.
 Everything else will grow from there.
-Can I implement a small language twice, independently, and
-have an outside controller interrupt a computation in that language
-at an arbitrary point while executing under one implementation,
-recover its abstract state and resume it under the other implementation,
-with mechanically checked guarantees?
-Can the migration procedure be automatically deduced from the implementations?
+
+Given two independent implementations of a small language,
+can an external controller interrupt a computation at an arbitrary point
+under one implementation, recover its abstract state
+and resume it under the other, with mechanically checked guarantees?
+Can the migration procedure itself be automatically derived
+from the implementations and their correctness proofs?
 That will be the challenge for Bagatelle.
 
 A bagatelle, then, a trifle of a tune. But TUNES has to start somewhere.
-I hope you’ll join me in this promising research programme.
+I hope you’ll join me in building it.
 
 @(linebreak)
 
 @(noindent)@bold{AI disclosure}:
-I have used GPT and Claude to proofread this paper, help with bibliographical research,
-convert between formats, suggest rewordings, and draft a few short passages I then rewrote.
-The text, its ideas and its jokes, good or bad, are mine, all mine.
+I alternatively used Astra 6.3 and Opus 5.5 to proofread, assist with the bibliography,
+convert between formats, suggest rewordings, and (re)draft short passages I then rewrote.
+The text, its ideas and its jokes, good or bad, are mine—yet I have to admit
+my assistants unearthed a couple of gems of phrasing,
+proof that wit runs on more than one substrate.
 
 @(linebreak)
 

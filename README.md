@@ -1,16 +1,36 @@
 # Bagatelle
 
-Baby steps towards TUNES.
-See the [VISION](doc/VISION.md) I am trying to implement,
-and the [ROADMAP](doc/ROADMAP.md) towards implementing it.
+Baby steps towards [TUNES](https://tunes.org).
+See the vision document
+[Creators, Turtles and Puppeteers:
+  Three Axes of Runtime Reflection for Simpler, Safer Computing](https://arxiv.org/abs/2612.24412)
+
+See the [ROADMAP](doc/ROADMAP.md) towards implementing it.
+
+
+## Status
+
+There's nothing interesting in this repository,
+except the [source for the vision document](doc/bagatelle-substrates2027.scrbl).
+
+Any code you see here is vibe-coded stammering. Please ignore for now.
+
+
+## Running the Code
+
+I am using Gerbil v0.19 (from the current `v0.19-staging` branch) as my metasystem.
+
+Run `make test` to execute the test suite.
+
+For interactive use, start
+`gxi -L ./bagatelle.ss` and try this at the REPL.
+
+
+## SLOP BELOW
 
 I am at the very early stages, and what is currently implemented is just
 a trivial unary lambda-calculus interpreter.
 
-I am using Gerbil v0.19 (from the current `v0.19-staging` branch) as my metasystem.
-Run `make test` to execute the test suite.
-For interactive use, start
-`gxi -L ./bagatelle.ss` and try this at the REPL.
 
 ```scheme
 (def expr '((lambda (x) x) (lambda (y) y)))
